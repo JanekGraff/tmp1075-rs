@@ -66,6 +66,27 @@ async fn main(_spawner: Spawner) {
 }
 ```
 
+## Device model
+
+The `model` feature adds `model::Tmp1075`, a model of the TMP1075 and TMP1075N for emulators and
+tests on the [`i2c-target`](https://crates.io/crates/i2c-target) crate's `I2cTarget` trait: its
+registers, the conversions in continuous and one-shot modes at the configured rate, and ALERT in
+comparator and interrupt modes with its fault queue and polarity. The driver runs against it
+through `i2c_target::Controller`:
+
+```rust,ignore
+use i2c_target::Controller;
+use tmp1075::{model, Tmp1075};
+
+let mut device = model::Tmp1075::new();
+device.set_temperature(41.5);
+// The first conversion ends 5.8 ms after power-up.
+device.advance(5_800_000);
+
+let mut tmp1075 = Tmp1075::new(Controller::new(0x48, &mut device));
+assert_eq!(tmp1075.get_temperature_float().unwrap(), 41.5);
+```
+
 ## Contributing
 
 If you have any problems feel free to open an issue, if i find the time i might review and fix it.

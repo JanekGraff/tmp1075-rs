@@ -12,6 +12,8 @@ compile_error!("Feature \"blocking\" and feature \"async\" cannot be enabled at 
 #[cfg(not(any(feature = "blocking", feature = "async")))]
 compile_error!("Either feature \"blocking\" or feature \"async\" must be anbled");
 
+#[cfg(feature = "model")]
+pub mod model;
 mod register_settings;
 mod registers;
 mod tmp1075;

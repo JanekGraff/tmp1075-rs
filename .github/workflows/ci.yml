@@ -40,5 +40,17 @@ jobs:
       - name: Run clippy (async)
         run: cargo clippy --no-default-features --features "async"
         
+      - name: Run clippy (model, blocking)
+        run: cargo clippy --all-targets --features "model"
+
+      - name: Run clippy (model, async)
+        run: cargo clippy --all-targets --no-default-features --features "async model"
+
       - name: Run tests
         run: cargo test
+
+      - name: Run tests (model, blocking)
+        run: cargo test --features "model"
+
+      - name: Run tests (model, async)
+        run: cargo test --no-default-features --features "async model"
