@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- A model of the TMP1075 and TMP1075N for emulators and tests, `model::Tmp1075`, behind the `model`
+  feature, on the `i2c-target` crate's `I2cTarget` trait.
+
 ## [v0.2.0]
 
 ### Changed
